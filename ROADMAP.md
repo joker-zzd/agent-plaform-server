@@ -1,8 +1,13 @@
 # Agent Platform 后续开发规划
 
-当前项目已经完成基础 Agent Runtime、Spring AI 模型调用和 REST API。下一阶段应优先完善持久化，再逐步增加工具、记忆、知识库与生产能力。
+当前项目已回到 Maven 多模块骨架。路线图从基础 Agent Runtime 开始，后续逐步实现持久化、工具、记忆、知识库与生产能力。
 
 ## 开发路线
+
+### 0. 基础 Agent Runtime
+
+- 在 Core 中定义 Agent、Prompt 和模型调用契约，实现最小运行流程。
+- 在 Service 中添加启动入口、模型适配与 HTTP 接口。
 
 ### 1. Agent 与 Prompt 持久化
 
@@ -55,7 +60,7 @@
 
 ## 近期实施顺序
 
-1. 创建 Agent、Prompt 和 Prompt Version 数据模型及 Flyway 脚本。
+1. 实现基础 Agent Runtime，再创建 Agent、Prompt 和 Prompt Version 数据模型及 Flyway 脚本。
 2. 实现数据库 Provider，替换内存 Provider。
 3. 增加 Agent 和 Prompt 管理 API。
 4. 持久化 Session、Message 和 Execution。
