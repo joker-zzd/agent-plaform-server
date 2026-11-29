@@ -7,10 +7,10 @@
 ```text
 src/main/
 ├── java/com/agent/platform/
-│   ├── user/entity/                   # 用户表映射
-│   ├── access/entity/                 # API Key 表映射
-│   ├── billing/entity/                # 充值与额度表映射
-│   ├── agent/entity/                  # AI 能力与调用记录表映射
+│   ├── user/domain/                   # 用户表映射
+│   ├── access/domain/                 # API Key 表映射
+│   ├── billing/domain/                # 充值与额度表映射
+│   ├── agent/domain/                  # AI 能力与调用记录表映射
 │   ├── model/
 │   │   ├── service/                   # 模型选择、路由和调用入口
 │   │   ├── domain/                    # 平台模型定义、参数和结果
@@ -20,7 +20,7 @@ src/main/
 └── resources/db/migration/            # Flyway SQL 迁移脚本
 ```
 
-应用启动类放在 `com.agent.platform` 根包。新增业务场景按功能分包，按需要创建 `api/request`、`api/response`、`service`、`repository` 和 `enums`。数据库表映射实体统一放在所属业务的 `entity` 包。
+应用启动类放在 `com.agent.platform` 根包。每个业务的数据库实体直接放在 `domain` 包，请求、响应和枚举分别放在 `domain/dto`、`domain/vo` 和 `domain/enums`。业务接口放在 `service`，实现放在 `service/impl`。
 
 ## 构建
 

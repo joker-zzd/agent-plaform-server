@@ -14,11 +14,11 @@
 
 ## 3. 包职责
 
-- 功能包的 `api` 放 HTTP Controller，`api.request` 和 `api.response` 分别放 HTTP 请求体和响应体。接口需要组合多表字段时，按接口用途定义响应对象。
-- 功能包的 `service` 放业务流程、状态判断和事务编排。
-- 功能包的 `entity` 放数据库表映射实体，实体类沿用 `DO` 后缀。
+- 功能包的 `api` 放 HTTP Controller。请求体放在 `domain.dto`，响应体放在 `domain.vo`。接口需要组合多表字段时，按接口用途定义响应对象。
+- 功能包的 `service` 放业务接口，`service.impl` 放对应实现，负责流程、状态判断和事务编排。
+- 数据库表映射实体直接放在所属功能的 `domain` 包，类名沿用 `DO` 后缀。
 - 功能包的 `repository` 放 Spring Data JDBC 数据访问接口和查询实现。Flyway SQL 脚本放在 `src/main/resources/db/migration`。
-- 功能包的 `enums` 放该业务使用的枚举。已落库的状态使用显式编码与数据库字段对应。
+- 功能包的 `domain.enums` 放该业务使用的枚举。已落库的状态使用显式编码与数据库字段对应。
 - `model.service` 提供模型调用入口，负责选择和路由模型。
 - `model.domain` 保存模块之间使用的模型定义、请求、结果和模型调用契约。该包保持独立于 Web、Spring AI 和数据库框架。
 - `model.adapter.springai` 负责 Spring AI 调用及对象转换。
@@ -37,7 +37,7 @@
 - 所有新增类和接口必须有说明职责的中文类级注释；公开方法、关键字段和不直观的业务逻辑必须添加中文注释。
 - 注释解释业务目的、边界或设计原因，禁止只把代码逐字翻译成注释。
 - 禁止在 Controller 中直接调用 `ChatClient`、拼接 Prompt 或处理 Tool Calling。
-- 禁止在领域包中直接引用 `ChatClient`、`ChatModel`、Advisor 或数据库框架类型。
+- 模型调用契约使用平台自己的类型，禁止直接引用 `ChatClient`、`ChatModel`、Advisor 或数据库框架类型。
 - 异常应表达明确语义，禁止无说明地捕获并忽略异常。
 - 敏感数据不得写入源码、默认配置、日志或任务记录。
 
