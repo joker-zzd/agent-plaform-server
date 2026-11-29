@@ -2,37 +2,27 @@
 
 ## 1. 适用范围
 
-本规范适用于整个 `agent-platform` 仓库。新增子模块可以补充更具体的 `AGENTS.md`，但不得违反根目录规范。
+本规范适用于整个 `agent-platform` 仓库。
 
 ## 2. 架构与依赖
 
-- 项目采用 Maven 多模块结构，包含 `agent-core`、`agent-common` 和 `agent-service`。
-- 依赖方向固定为 `agent-service -> agent-common -> agent-core`，`agent-service` 也可直接依赖 `agent-core`；禁止反向依赖和循环依赖。
-- `agent-core` 保存通用领域模型、运行时流程及扩展契约，不依赖 Spring AI、Web、数据库和具体业务系统。
-- `agent-common` 保存共享的 API 请求和响应对象、数据库持久化适配与迁移脚本。
-- `agent-service` 保存 Spring Boot 启动、Controller、异常处理、业务流程、配置和模型调用适配。
-- 电商、运维、HR 等业务能力通过 Adapter、扩展包或 MCP Server 接入，禁止写死在 Agent Core 中。
-- 跨层调用依赖接口，Core 不感知接口的具体技术实现。
+- 项目采用单个 Maven 模块和单个 Spring Boot 应用，启动类位于 `com.agent.platform` 根包。
+- 代码按业务能力分包，功能包内部按实际需要划分 API、应用服务、领域模型和技术实现。
+- HTTP 接口通过应用服务执行业务流程。技术实现实现业务侧契约，在配置中完成装配。领域包不依赖 Web、Spring AI 或数据库框架。
+- Agent 通过模型调用契约访问模型能力。功能包通过公开入口协作，禁止循环依赖。
+- 电商、运维、HR 等场景按各自的业务功能分包，或通过 Adapter、MCP Server 接入。通用 Agent 流程通过扩展契约复用场景能力。
 
 ## 3. 包职责
 
-- `core.agent.definition`：Agent 定义及其加载契约。
-- `core.agent.runtime`：Agent 请求、结果、上下文和运行时编排。
-- `core.model`：模型调用契约及平台统一模型对象。
-- `core.prompt`：Prompt 定义和加载契约。
-- `core.tool`：工具描述、发现和注册契约。
-- `core.memory`：记忆访问契约。
-- `core.policy`：权限和策略判断契约。
-- `core.execution`：执行记录及执行状态。
-- `core.exception`：平台核心异常。
-- `controller`：HTTP 接口，不编写 Agent 编排逻辑。
-- `request`：HTTP 入参对象。
-- `response`：HTTP 出参对象。
-- `exception`：服务模块的 HTTP 异常映射。
-- `infrastructure`：Spring AI、存储和外部系统等技术实现；数据库实现位于 `agent-common`。
-- `configuration`：Spring Bean 与配置属性装配。
-- 包按业务能力和功能职责划分，禁止仅按 `entity`、`interface`、`service`、`impl` 等 Java 类型机械分包。
-- 接口和与其紧密相关的领域对象可以放在同一个功能包中；接口的技术实现放在 `infrastructure` 对应能力包中。
+- `agent.api` 定义 HTTP 接口和对应请求响应对象。
+- `agent.service` 负责 Agent 业务流程与运行编排。
+- `agent.domain` 保存 Agent 领域对象与存储契约。
+- `agent.persistence.postgres` 保存 PostgreSQL 表映射对象、数据访问实现和领域转换。新增功能的持久化实现放在对应功能包内。Flyway SQL 脚本放在 `src/main/resources/db/migration`。
+- `model.service` 提供模型调用入口，负责选择和路由模型。
+- `model.domain` 保存平台统一的模型定义、请求、结果和模型调用契约。
+- `model.adapter.springai` 负责 Spring AI 调用及对象转换。
+- `model.configuration` 负责模型配置属性和 Spring Bean 装配。
+- `shared.web` 保存跨功能共用的 HTTP 异常映射。
 
 ## 4. Java 编码规范
 
@@ -46,7 +36,7 @@
 - 所有新增类和接口必须有说明职责的中文类级注释；公开方法、关键字段和不直观的业务逻辑必须添加中文注释。
 - 注释解释业务目的、边界或设计原因，禁止只把代码逐字翻译成注释。
 - 禁止在 Controller 中直接调用 `ChatClient`、拼接 Prompt 或处理 Tool Calling。
-- 禁止在 Core 中直接引用 `ChatClient`、`ChatModel`、Advisor 或数据库框架类型。
+- 禁止在领域包中直接引用 `ChatClient`、`ChatModel`、Advisor 或数据库框架类型。
 - 异常应表达明确语义，禁止无说明地捕获并忽略异常。
 - 敏感数据不得写入源码、默认配置、日志或任务记录。
 
@@ -61,7 +51,7 @@
 
 - 除非用户明确要求新增或修改测试，否则不编写测试相关代码。
 - 未新增测试代码时，仍需根据变更范围执行已有测试或构建检查。
-- Core 规则优先编写不依赖 Spring 容器的单元测试。
+- 领域规则优先编写不依赖 Spring 容器的单元测试。
 - Adapter 使用集成测试验证框架配置和边界转换。
 - 每次修改后至少执行与变更范围匹配的 Maven 测试或构建检查。
 - 不修改与当前任务无关的用户代码和配置。

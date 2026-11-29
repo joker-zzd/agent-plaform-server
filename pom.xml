@@ -17,16 +17,10 @@
     <groupId>com.agent</groupId>
     <artifactId>agent-platform</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <packaging>pom</packaging>
+    <packaging>jar</packaging>
 
     <name>agent-platform</name>
     <description>General Agent Platform</description>
-
-    <modules>
-        <module>agent-core</module>
-        <module>agent-common</module>
-        <module>agent-service</module>
-    </modules>
 
     <properties>
         <java.version>21</java.version>
