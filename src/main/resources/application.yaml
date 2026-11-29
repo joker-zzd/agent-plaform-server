@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: agent-platform-server
+  profiles:
+    default: dev
+
+springdoc:
+  paths-to-match: /api/v1/**

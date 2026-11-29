@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/agent_platform
+    username: postgres
+  flyway:
+    # 本地已有手工创建的表，连接验证阶段先跳过迁移。
+    enabled: false
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

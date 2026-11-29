@@ -7,11 +7,10 @@
 ```text
 src/main/
 ├── java/com/agent/platform/
-│   ├── agent/
-│   │   ├── api/                       # Controller 和 HTTP 请求响应
-│   │   ├── service/                   # Agent 运行与业务流程
-│   │   ├── domain/                    # Agent 领域模型与存储契约
-│   │   └── persistence/postgres/       # PostgreSQL 表映射、查询和领域转换
+│   ├── user/entity/                   # 用户表映射
+│   ├── access/entity/                 # API Key 表映射
+│   ├── billing/entity/                # 充值与额度表映射
+│   ├── agent/entity/                  # AI 能力与调用记录表映射
 │   ├── model/
 │   │   ├── service/                   # 模型选择、路由和调用入口
 │   │   ├── domain/                    # 平台模型定义、参数和结果
@@ -21,10 +20,10 @@ src/main/
 └── resources/db/migration/            # Flyway SQL 迁移脚本
 ```
 
-应用启动类放在 `com.agent.platform` 根包。新增业务场景按功能分包，复用 `agent` 和 `model` 的公开入口。
+应用启动类放在 `com.agent.platform` 根包。新增业务场景按功能分包，按需要创建 `api/request`、`api/response`、`service`、`repository` 和 `enums`。数据库表映射实体统一放在所属业务的 `entity` 包。
 
 ## 构建
 
-使用 JDK 21 和 Maven 3.9 或更高版本，在仓库根目录运行 `mvn clean package`。当前骨架可构建，应用启动入口、Spring AI 和 PostgreSQL 接入待实现。
+使用 JDK 21 和 Maven 3.9 或更高版本，在仓库根目录运行 `mvn clean package`。
 
 项目规范参见 [AGENTS.md](AGENTS.md)，后续规划参见 [ROADMAP.md](ROADMAP.md)。

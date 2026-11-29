@@ -7,19 +7,20 @@
 ## 2. 架构与依赖
 
 - 项目采用单个 Maven 模块和单个 Spring Boot 应用，启动类位于 `com.agent.platform` 根包。
-- 代码按业务能力分包，功能包内部按实际需要划分 API、应用服务、领域模型和技术实现。
-- HTTP 接口通过应用服务执行业务流程。技术实现实现业务侧契约，在配置中完成装配。领域包不依赖 Web、Spring AI 或数据库框架。
+- 代码按业务能力分包，功能包内部按实际需要划分接口、业务服务、数据库实体和数据访问。
+- HTTP 接口通过业务服务执行业务流程。框架 Bean 在对应功能的配置包中装配。
 - Agent 通过模型调用契约访问模型能力。功能包通过公开入口协作，禁止循环依赖。
 - 电商、运维、HR 等场景按各自的业务功能分包，或通过 Adapter、MCP Server 接入。通用 Agent 流程通过扩展契约复用场景能力。
 
 ## 3. 包职责
 
-- `agent.api` 定义 HTTP 接口和对应请求响应对象。
-- `agent.service` 负责 Agent 业务流程与运行编排。
-- `agent.domain` 保存 Agent 领域对象与存储契约。
-- `agent.persistence.postgres` 保存 PostgreSQL 表映射对象、数据访问实现和领域转换。新增功能的持久化实现放在对应功能包内。Flyway SQL 脚本放在 `src/main/resources/db/migration`。
+- 功能包的 `api` 放 HTTP Controller，`api.request` 和 `api.response` 分别放 HTTP 请求体和响应体。接口需要组合多表字段时，按接口用途定义响应对象。
+- 功能包的 `service` 放业务流程、状态判断和事务编排。
+- 功能包的 `entity` 放数据库表映射实体，实体类沿用 `DO` 后缀。
+- 功能包的 `repository` 放 Spring Data JDBC 数据访问接口和查询实现。Flyway SQL 脚本放在 `src/main/resources/db/migration`。
+- 功能包的 `enums` 放该业务使用的枚举。已落库的状态使用显式编码与数据库字段对应。
 - `model.service` 提供模型调用入口，负责选择和路由模型。
-- `model.domain` 保存平台统一的模型定义、请求、结果和模型调用契约。
+- `model.domain` 保存模块之间使用的模型定义、请求、结果和模型调用契约。该包保持独立于 Web、Spring AI 和数据库框架。
 - `model.adapter.springai` 负责 Spring AI 调用及对象转换。
 - `model.configuration` 负责模型配置属性和 Spring Bean 装配。
 - `shared.web` 保存跨功能共用的 HTTP 异常映射。
@@ -32,7 +33,7 @@
 - 不手写仅用于字段赋值的样板构造方法；框架需要时使用 Lombok `@NoArgsConstructor`、`@AllArgsConstructor` 或 `@RequiredArgsConstructor`。
 - Spring Controller、Service、Configuration 和 Adapter 等行为类不使用 `@Data`；它们使用 `final` 依赖字段和 Lombok `@RequiredArgsConstructor` 完成构造器注入。
 - 禁止字段注入；接口、枚举和异常类不强制使用 Lombok。异常需要调用父类构造方法时，可以显式编写有业务意义的构造方法。
-- API DTO、领域对象和持久化对象相互独立，禁止用一个对象贯穿所有层。
+- HTTP 请求和响应使用各自的 DTO。数据库实体用于表映射，业务 Service 按接口需要组装响应。
 - 所有新增类和接口必须有说明职责的中文类级注释；公开方法、关键字段和不直观的业务逻辑必须添加中文注释。
 - 注释解释业务目的、边界或设计原因，禁止只把代码逐字翻译成注释。
 - 禁止在 Controller 中直接调用 `ChatClient`、拼接 Prompt 或处理 Tool Calling。

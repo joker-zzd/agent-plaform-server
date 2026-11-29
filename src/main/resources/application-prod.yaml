@@ -1,0 +1,11 @@
+spring:
+  # 生产数据源由 SPRING_DATASOURCE_URL、SPRING_DATASOURCE_USERNAME 和 SPRING_DATASOURCE_PASSWORD 提供。
+  flyway:
+    # 迁移脚本和数据库基线准备好后，设置 SPRING_FLYWAY_ENABLED=true。
+    enabled: false
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
