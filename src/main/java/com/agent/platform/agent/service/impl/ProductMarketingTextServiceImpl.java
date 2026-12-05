@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 import java.util.stream.Collectors;
 
 /**
- * 编排商品文案生成流程，当前使用固定文案验证 HTTP 调用链路。
+ * 编排商品文案生成流程，使用已确认的商品信息调用模型。
  */
 @Service
 @RequiredArgsConstructor
@@ -30,7 +30,7 @@ public class ProductMarketingTextServiceImpl implements ProductMarketingTextServ
             数值、认证、促销信息或其他承诺。
             """;
 
-    private static ModelService modelService;
+    private final ModelService modelService;
 
     /**
      * 把商品信息组装成模型输入并转换为接口响应

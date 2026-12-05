@@ -14,5 +14,5 @@ spring:
         transcription: none
       moderation: none
 
-spring doc:
+springdoc:
   paths-to-match: /api/v1/**

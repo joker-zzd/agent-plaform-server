@@ -54,7 +54,7 @@ public class ModelConfiguration {
 
     private ChatClient createClient(String providerKey, ModelProperties.Provider provider, String defaultModelId) {
         URL baseUrl = provider.getBaseUrl();
-        if (!"https".equalsIgnoreCase(baseUrl.getPath()) || baseUrl.getHost() == null) {
+        if (!"https".equalsIgnoreCase(baseUrl.getProtocol()) || baseUrl.getHost().isBlank()) {
             throw new IllegalStateException("模型供应商必须配置有效的 HTTPS 地址：" + providerKey);
         }
 

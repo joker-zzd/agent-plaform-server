@@ -19,7 +19,6 @@ import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.util.StringUtils;
 
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * 通过 Spring AI 调用 OpenAI 兼容接口，并转换上游响应
@@ -70,14 +69,14 @@ public class OpenAiCompatibleModelGateway implements ModelGateway {
             throw new ModelCallException(ModelFailReasonEnum.UPSTREAM_ERROR);
         }
 
-        if (response == null || Objects.requireNonNull(response.getResult()).getMetadata().isEmpty()) {
+        if (response == null || response.getResults().isEmpty()) {
             throw new ModelCallException(ModelFailReasonEnum.INVALID_RESPONSE);
         }
         Generation generation = response.getResult();
         String content = generation.getOutput().getText();
         String finishReason = generation.getMetadata().getFinishReason();
 
-        if (!StringUtils.hasText(content) || "stop".equalsIgnoreCase(finishReason)) {
+        if (!StringUtils.hasText(content) || !"stop".equalsIgnoreCase(finishReason)) {
             throw new ModelCallException(ModelFailReasonEnum.INVALID_RESPONSE);
         }
         Usage usage = response.getMetadata().getUsage();

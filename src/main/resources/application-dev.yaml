@@ -7,7 +7,7 @@ spring:
     # 本地已有手工创建的表，连接验证阶段先跳过迁移。
     enabled: false
 
-spring doc:
+springdoc:
   api-docs:
     enabled: true
   swagger-ui:
@@ -21,9 +21,9 @@ agent:
           base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
           api-kay: sk-f172d1bc945a46bb9917772cc872dd7b
           timeout: 20s
-        models:
-          qwen-max:
-            privider: bailian
-            model-id: qwen4-max
-            max-outupt-tokens: 256
-            enable-thinking: false
+      models:
+        qwen-max:
+          provider: bailian
+          model-id: qwen4-max
+          max-output-tokens: 256
+          enable-thinking: false
