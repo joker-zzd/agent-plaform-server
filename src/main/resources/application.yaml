@@ -3,6 +3,16 @@ spring:
     name: agent-platform-server
   profiles:
     default: dev
+  ai:
+    model:
+      # 模型调用接入后，按需启用对应模型并通过外部配置提供凭证。
+      chat: none
+      embedding: none
+      image: none
+      audio:
+        speech: none
+        transcription: none
+      moderation: none
 
-springdoc:
+spring doc:
   paths-to-match: /api/v1/**
