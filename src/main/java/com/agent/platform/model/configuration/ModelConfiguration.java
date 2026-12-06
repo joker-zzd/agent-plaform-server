@@ -44,6 +44,8 @@ public class ModelConfiguration {
             );
             gateways.put(modelKey, new OpenAiCompatibleModelGateway(
                     client,
+                    providerKey,
+                    modelKey,
                     model.getModelId(),
                     model.getMaxOutputTokens(),
                     model.getEnableThinking()
@@ -68,7 +70,7 @@ public class ModelConfiguration {
                         .apiKey(provider.getApiKey())
                         .model(defaultModelId)
                         .timeout(provider.getTimeout())
-                        .maxRetries(0)
+                        .maxRetries(0)  // 失败重试次数。
                         .build())
                 .build();
 

@@ -58,4 +58,28 @@ public class AiInvocationDO {
 
     /** 调用结束时间（达到最终状态）。 */
     private OffsetDateTime finishTime;
+
+    /** 上游报告的输入 Token 数，未报告时为空。 */
+    private Integer inputTokens;
+
+    /** 上游报告的输出 Token 数，未报告时为空。 */
+    private Integer outputTokens;
+
+    /** 上游报告的总 Token 数，未报告时为空。 */
+    private Integer totalTokens;
+
+    /** 用于对照供应商调用记录的响应 ID。 */
+    private String providerResponseId;
+
+    /** 发起本次模型请求的供应商编号。 */
+    private String providerCode;
+
+    /** 调用时选定的平台模型编号。 */
+    private String modelKey;
+
+    /** 请求时发给供应商的模型 ID。 */
+    private String requestedModelId;
+
+    /** 供应商实际报告的模型 ID，未报告时为空。 */
+    private String actualModelId;
 }

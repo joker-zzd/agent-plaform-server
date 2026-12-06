@@ -12,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
+import org.springframework.ai.chat.metadata.EmptyUsage;
 import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
@@ -28,6 +29,8 @@ import java.util.Map;
 public class OpenAiCompatibleModelGateway implements ModelGateway {
 
     private final ChatClient chatClient;
+    private final String providerCode;
+    private final String modelKey;
     private final String modelId;
     private final Integer maxOutputTokens;
 
@@ -73,6 +76,7 @@ public class OpenAiCompatibleModelGateway implements ModelGateway {
             throw new ModelCallException(ModelFailReasonEnum.INVALID_RESPONSE);
         }
         Generation generation = response.getResult();
+        assert generation != null;
         String content = generation.getOutput().getText();
         String finishReason = generation.getMetadata().getFinishReason();
 
@@ -81,11 +85,18 @@ public class OpenAiCompatibleModelGateway implements ModelGateway {
         }
         Usage usage = response.getMetadata().getUsage();
 
+        boolean usageReported = !(usage instanceof EmptyUsage);
+        String actualModelId = response.getMetadata().getModel();
+
         return new ModelResponse(
                 content.strip(),
                 response.getMetadata().getId(),
-                usage.getPromptTokens(),
-                usage.getCompletionTokens(),
-                usage.getTotalTokens());
+                usageReported ? usage.getPromptTokens() : null,
+                usageReported ? usage.getCompletionTokens() : null,
+                usageReported ? usage.getTotalTokens() : null,
+                providerCode,
+                modelKey,
+                modelId,
+                StringUtils.hasText(actualModelId) ? actualModelId : null);
     }
 }
