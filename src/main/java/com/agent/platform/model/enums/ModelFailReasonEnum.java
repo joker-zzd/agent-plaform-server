@@ -1,4 +1,4 @@
-package com.agent.platform.model;
+package com.agent.platform.model.enums;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

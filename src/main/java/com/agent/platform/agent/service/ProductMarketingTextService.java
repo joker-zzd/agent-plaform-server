@@ -11,6 +11,6 @@ public interface ProductMarketingTextService {
     /**
      * 生成商品文案
      */
-    ProductMarketingTextResponse generate(ProductMarketingTextRequest request);
+    ProductMarketingTextResponse generate(ProductMarketingTextRequest request, String authorization, String idempotencyKey);
 
 }

@@ -1,6 +1,6 @@
 package com.agent.platform.model.exception;
 
-import com.agent.platform.model.ModelFailReasonEnum;
+import com.agent.platform.model.enums.ModelFailReasonEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 

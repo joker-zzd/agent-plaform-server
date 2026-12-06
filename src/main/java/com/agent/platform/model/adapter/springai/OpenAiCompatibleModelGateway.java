@@ -1,6 +1,6 @@
 package com.agent.platform.model.adapter.springai;
 
-import com.agent.platform.model.ModelFailReasonEnum;
+import com.agent.platform.model.enums.ModelFailReasonEnum;
 import com.agent.platform.model.domain.request.ModelRequest;
 import com.agent.platform.model.domain.response.ModelResponse;
 import com.agent.platform.model.exception.ModelCallException;
